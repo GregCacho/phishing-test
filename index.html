@@ -42,10 +42,24 @@
   </div>
 
   <p class="small">Reference code: <code id="ref"></code></p>
-  <script>
-    // Display the ?u= token if present in URL (like /index.html?u=n001)
-    const p = new URLSearchParams(location.search);
-    document.getElementById('ref').textContent = p.get('u') || 'none';
-  </script>
-</body>
-</html>
+ <script>
+// Display the ?u= token if present in URL
+const p = new URLSearchParams(location.search);
+document.getElementById('ref').textContent = p.get('u') || 'none';
+
+// Click tracking
+const params = new URLSearchParams(window.location.search);
+const user = params.get('user');
+
+if (user) {
+  fetch('https://script.google.com/macros/s/AKfycbx5Kj4cSh9Etaf4FQ7bOANw9bd20FXId2NCsla5btXDgxGj42eR3opPOf2X1kR4HC8N/exec', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      user: user
+    })
+  }).catch(err => console.log(err));
+}
+</script>
