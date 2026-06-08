@@ -54,9 +54,7 @@ const user = params.get('user');
 if (user) {
   fetch('https://script.google.com/macros/s/AKfycbx5Kj4cSh9Etaf4FQ7bOANw9bd20FXId2NCsla5btXDgxGj42eR3opPOf2X1kR4HC8N/exec', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
+  
     body: JSON.stringify({
       user: user
     })
